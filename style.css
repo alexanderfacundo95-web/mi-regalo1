@@ -1,0 +1,88 @@
+body {
+    background: #e91e63;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.heart-button {
+    font-size: 80px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    filter: drop-shadow(0 0 10px white);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.card {
+    background-color: #fdf5e6;
+    width: 90%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 40px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ff2e63; /* El color rosado de tu imagen */
+    font-family: 'Arial', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Tu código original con una pequeña mejora */
+.heart-button {
+    font-size: 80px;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    filter: drop-shadow(0 0 10px white);
+    transition: all 0.3s ease; /* Esto hace que el cambio de color sea suave */
+    display: inline-block;
+}
+
+/* El efecto al pasar el mouse (Hover) */
+.heart-button:hover {
+    filter: drop-shadow(0 0 25px #ffeb3b); /* Brillo dorado/amarillo */
+    transform: scale(1.2); /* Se agranda un poco más al tocarlo */
+    text-shadow: 0 0 20px rgba(255, 255, 255, 1); /* Brillo interno en el emoji */
+}
+
+/* Efecto cuando hacen clic (Active) */
+.heart-button:active {
+    transform: scale(0.9); /* Se encoge un poquito al presionarlo, como un botón real */
+}
+
+.heart-link {
+    text-decoration: none; /* Quita la línea azul del enlace */
+}
+/* Agrega esto al final de tu style.css */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

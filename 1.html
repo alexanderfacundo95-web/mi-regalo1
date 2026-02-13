@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ffc1e3;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+
+        #contador {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 25px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #e91e63;
+            font-weight: bold;
+            z-index: 20;
+        }
+
+        .mensaje-card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            z-index: 10;
+            max-width: 400px;
+            width: 85%;
+            transition: all 0.5s ease;
+        }
+
+        /* Estilo para las fotos dentro de la carta */
+        .foto-carta {
+            width: 100%;
+            max-height: 330px;
+            object-fit: cover;
+            /* Esto evita que la foto se deforme */
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 3px solid #ffc1e3;
+        }
+
+        .oculto {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+
+        p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .corazon-lluvia {
+            position: absolute;
+            top: -50px;
+            animation: caer linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="contador">Cargando tiempo...</div>
+
+    <div class="mensaje-card" id="card">
+        <div id="contenido-carta">
+            <img src="inicio.jpeg" class="foto-carta" id="foto">
+            <h1 id="titulo">FELIZ SAN VALENTIN MI TIQUITA HERMOSA >❤️</h1>
+            <p id="texto">Gracias por estar en mi vida. </p>
+        </div>
+
+        <audio id="miMusica" loop>
+            <source src="xime.mpeg" type="audio/mpeg">
+        </audio>
+
+        <button onclick="iniciarTodo()">Ver otro mensaje ✨</button>
+    </div>
+
+    <script>
+        // 1. FECHA DE INICIO (Año, Mes-1, Día)
+        const fechaInicio = new Date(2025, 4, 27);
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diferencia = ahora - fechaInicio;
+            const diasTotales = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+            const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+            const segundos = Math.floor((diferencia / 1000) % 60);
+            document.getElementById('contador').innerHTML = `Llevamos juntos: ${diasTotales}d, ${horas}h, ${minutos}m y ${segundos}s ❤️`;
+        }
+        setInterval(actualizarContador, 1000);
+
+        // 2. LISTA DE MENSAJES CON FOTOS
+        // Asegúrate de que los nombres de las fotos coincidan con tus archivos
+        const mensajes = [
+            { foto: "se.jpeg", titulo: "Momentos Favoritos", texto: "Cualquier lugar es perfecto si estoy contigo." },
+            { foto: "si.jpeg", titulo: "Siempre hermosa", texto: "No importa si estas en vestido o en chanclas a mi me gustas mucho." },
+            { foto: "sa.jpeg", titulo: "TE AMO", texto: "Apesar de las distancia y el tiempo, yo te seguire amando, como esta vez que te me escondiste casi 2 meses" },
+            { foto: "ca.jpeg", titulo: "Mi lugar seguro", texto: "Estar en tuz brazos, estar contigo, siempre sera mi lugar favorrito💗." },
+            { foto: "te.jpeg", titulo: "Momentos Favoritos", texto: "Si te volviera a conocer me volveria enamorar de ti" },
+            { foto: "ja.jpeg", titulo: "Feliz contigo", texto: "Tantas cosas que hacemos que el tiempo se va de volada cuando estoy contigo" },
+            { foto: "q.jpeg", titulo: "Pruebas", texto: "Te amo tanto que aunque me maltratas asi te amo💗" },
+            { foto: "tu.jpeg", titulo: "Mañosa", texto: "No importa que solo me quieras por mis chichis asi te amo💗" },
+            { foto: "A.jpeg", titulo: "AMO BESARTE", texto: "Si pudiera darte mil besos, se quedaria corto por que yo siempre quiero darte un moton de besos" },
+            { foto: "i.jpeg", titulo: "Mi niña tiquita", texto: "Para mi siempre vas hacer mi niña tiquita y yo simpre te cuidare." },
+            { foto: "m.jpeg", titulo: "Te amo corazon de melon", texto: "siempre sere muy feliz contigo, aunque tu digas que yo enojado" },
+            { foto: "c.jpeg", titulo: "Arriba mis chivas", texto: "Feliz cuando aceptaste irle a las chivas, si si aceptaste callese mi amor." },
+            { foto: "v.jpeg", titulo: "Sorpresa", texto: "Te amo mi menita💗" },
+        ];
+
+        let indiceActual = 0;
+
+        function iniciarTodo() {
+            const musica = document.getElementById('miMusica');
+            if (musica.paused) { musica.play(); }
+            siguienteCarta();
+        }
+
+        function siguienteCarta() {
+            const card = document.getElementById('card');
+            const foto = document.getElementById('foto');
+            const titulo = document.getElementById('titulo');
+            const texto = document.getElementById('texto');
+
+            card.classList.add('oculto');
+
+            setTimeout(() => {
+                indiceActual = (indiceActual + 1) % mensajes.length;
+
+                // Cambiamos la foto y los textos
+                foto.src = mensajes[indiceActual].foto;
+                titulo.innerText = mensajes[indiceActual].titulo;
+                texto.innerText = mensajes[indiceActual].texto;
+
+                card.classList.remove('oculto');
+            }, 500);
+        }
+
+        // 3. LLUVIA DE CORAZONES
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon-lluvia');
+            corazon.innerText = ['❤️', '💖', '💗', '💕'][Math.floor(Math.random() * 4)];
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.fontSize = Math.random() * 20 + 20 + "px";
+            const duracion = Math.random() * 3 + 3;
+            corazon.style.animationDuration = duracion + "s";
+            document.body.appendChild(corazon);
+            setTimeout(() => { corazon.remove(); }, duracion * 1000);
+        }
+        setInterval(crearCorazon, 300);
+    </script>
+</body>
+
+</html>
